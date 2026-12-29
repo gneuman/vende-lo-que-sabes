@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro'
+import sitio from '../data/sitio.json'
+// Un campo con [corchetes] es un hueco por llenar: no sale en la página.
+const lleno = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && !v.trim().startsWith('[')
+const agenda = lleno(sitio.agenda) ? sitio.agenda : null
+const whatsapp = lleno(sitio.whatsapp) ? `https://wa.me/${sitio.whatsapp}` : null
+const cta = agenda ?? whatsapp ?? (lleno(sitio.correo) ? `mailto:${sitio.correo}` : '#')
+const pruebas = sitio.pruebas.filter((p) => lleno(p.cita))
+---
+<Base title={`${sitio.titular} | ${sitio.nombre}`} description={sitio.subtitulo}>
+  <section>
+    <div class="caja heroe">
+      <div>
+        <p class="gris">{sitio.nombre} · {sitio.quien}</p>
+        <h1>{sitio.titular}</h1>
+        <p class="gris" style="font-size:20px;margin:18px 0 28px">{sitio.subtitulo}</p>
+        <a class="btn" href={cta}>Agenda una llamada</a>
+        {lleno(sitio.tarjeta) && <a class="btn sec" style="margin-left:8px" href={sitio.tarjeta}>Guarda mi contacto</a>}
+      </div>
+      <img src={sitio.foto} alt={sitio.nombre} width="420" height="480" />
+    </div>
+  </section>
+
+  <section style="background:#fff">
+    <div class="caja">
+      <h2>¿Te suena?</h2>
+      <ul class="lista">{sitio.problema.map((p) => <li class="tarjeta">{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="caja">
+      <h2>Cómo funciona</h2>
+      <ol class="pasos">{sitio.pasos.map((p) => <li class="tarjeta"><b>{p.titulo}</b><p class="gris">{p.texto}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section style="background:#fff">
+    <div class="caja">
+      <h2>{sitio.oferta.nombre}</h2>
+      {lleno(sitio.oferta.precio) && <p style="font:400 40px Georgia,serif">{sitio.oferta.precio}</p>}
+      <ul class="lista">{sitio.oferta.incluye.map((i) => <li class="tarjeta">{i}</li>)}</ul>
+      <p style="margin-top:24px"><a class="btn" href={cta}>Quiero empezar</a></p>
+    </div>
+  </section>
+
+  {pruebas.length > 0 && (
+    <section>
+      <div class="caja">
+        <h2>Lo que dicen mis clientes</h2>
+        {pruebas.map((p) => <blockquote class="tarjeta" style="margin-bottom:12px">“{p.cita}”<footer class="gris">{p.quien}</footer></blockquote>)}
+      </div>
+    </section>
+  )}
+
+  <section style="background:#fff">
+    <div class="caja">
+      <h2>Quién soy</h2>
+      <p style="max-width:40em">{sitio.sobre_mi}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="caja">
+      <h2>Preguntas</h2>
+      {sitio.preguntas.map((q) => <details class="tarjeta" style="margin-bottom:10px"><summary><b>{q.p}</b></summary><p class="gris">{q.r}</p></details>)}
+    </div>
+  </section>
+
+  <section style="background:var(--tinta);color:#fff;text-align:center">
+    <div class="caja">
+      <h2>{sitio.titular}</h2>
+      <a class="btn" href={cta}>Agenda una llamada</a>
+    </div>
+  </section>
+
+  <footer class="caja gris" style="padding:28px 20px;font-size:14px">
+    {sitio.nombre}{lleno(sitio.correo) && <> · <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></>}
+  </footer>
+</Base>
+
+<style>
+  .heroe { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center }
+  .heroe img { width: 100%; height: auto; border-radius: 20px; object-fit: cover; background: var(--linea) }
+  .lista, .pasos { list-style: none; padding: 0; display: grid; gap: 12px }
+  .pasos { grid-template-columns: repeat(3, 1fr) }
+  @media (max-width: 760px) { .heroe, .pasos { grid-template-columns: 1fr } }
+</style>

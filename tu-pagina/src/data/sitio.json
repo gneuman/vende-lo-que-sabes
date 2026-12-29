@@ -1,0 +1,35 @@
+{
+  "dominio": "https://tu-pagina.workers.dev",
+  "nombre": "[Tu nombre]",
+  "quien": "[Lo que haces en una línea: “Consultora de ventas para despachos contables”]",
+  "titular": "[El resultado que quiere tu cliente, en sus palabras]",
+  "subtitulo": "[Para quién es y qué cambia, en una o dos frases]",
+  "foto": "/foto.jpg",
+  "problema": [
+    "[Algo que tu cliente dice cuando está atorado]",
+    "[Otra frase típica, en sus palabras]",
+    "[Lo que ya intentó y no le funcionó]"
+  ],
+  "pasos": [
+    { "titulo": "[Paso 1]", "texto": "[Qué pasa y qué recibe]" },
+    { "titulo": "[Paso 2]", "texto": "[Qué pasa y qué recibe]" },
+    { "titulo": "[Paso 3]", "texto": "[Qué pasa y qué recibe]" }
+  ],
+  "oferta": {
+    "nombre": "[El nombre de lo que vendes]",
+    "precio": "[Precio con IVA, o déjalo vacío si se platica]",
+    "incluye": ["[Qué incluye]", "[Qué incluye]", "[Qué incluye]"]
+  },
+  "pruebas": [
+    { "cita": "[Lo que dijo un cliente, palabra por palabra, con su permiso]", "quien": "[Nombre, puesto]" }
+  ],
+  "sobre_mi": "[Tres o cuatro frases: por qué tú, con cifras que puedas probar]",
+  "preguntas": [
+    { "p": "[Una duda real que te hacen antes de comprar]", "r": "[Tu respuesta honesta]" },
+    { "p": "[¿Para quién no es?]", "r": "[Dilo claro: ahorra llamadas a los dos]" }
+  ],
+  "agenda": "[La liga de tu agenda, por ejemplo https://agenda.tudominio.com/diagnostico]",
+  "tarjeta": "[La liga de tu tarjeta digital, por ejemplo https://tarjetas.gnb.mx/tu-nombre/]",
+  "whatsapp": "[Tu número con lada, solo dígitos: 5215512345678]",
+  "correo": "[tu@correo.com]"
+}

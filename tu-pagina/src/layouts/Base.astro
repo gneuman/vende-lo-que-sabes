@@ -1,0 +1,36 @@
+---
+import sitio from '../data/sitio.json'
+const { title, description } = Astro.props
+const persona = { '@context': 'https://schema.org', '@type': 'Person', name: sitio.nombre, description: sitio.quien, url: sitio.dominio }
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(persona)} />
+    <style is:global>
+      :root { --tinta: #0f1733; --fondo: #f7f6f2; --acento: #e2553d; --gris: #5b6178; --linea: #e2dfd6 }
+      * { box-sizing: border-box; margin: 0 }
+      body { font: 18px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--fondo); color: var(--tinta) }
+      h1, h2 { font-family: Georgia, Cambria, serif; font-weight: 400; line-height: 1.15 }
+      h1 { font-size: clamp(34px, 6vw, 54px) }
+      h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 20px }
+      .caja { max-width: 1040px; margin: 0 auto; padding: 0 20px }
+      section { padding: 64px 0 }
+      .btn { display: inline-block; border-radius: 99px; padding: 14px 26px; font-weight: 600; text-decoration: none; background: var(--acento); color: #fff }
+      .btn.sec { background: transparent; color: var(--tinta); border: 1px solid var(--tinta) }
+      .gris { color: var(--gris) }
+      .tarjeta { background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 22px }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
