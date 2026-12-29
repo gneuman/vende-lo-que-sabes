@@ -90,8 +90,7 @@ Todo lo de esta carpeta es gratis. Si prefieres no hacerlo solo, o te falta una 
 - [**¿Lo instalo yo contigo?**](https://www.gabrielneuman.com/plan-de-automatizacion/?utm_source=kit&utm_medium=leeme&utm_campaign=kit-consultor) Plan de automatización: 90 minutos, tu equipo armado con tus herramientas y el plan de 90 días. 104 USD.
 - [**¿Te acompaño cada 15 días?**](https://www.gabrielneuman.com/copiloto/?utm_source=kit&utm_medium=leeme&utm_campaign=kit-consultor) Copiloto: coaching 1 a 1 para que lo que lanzas se venda. 410 USD al mes.
 - [**¿Quieres que la IA sepa tus precios y cómo cotizas?**](https://www.gabrielneuman.com/cerebro-de-tu-negocio/?utm_source=kit&utm_medium=leeme&utm_campaign=kit-consultor) El cerebro de tu negocio: carpeta y skills con tu oferta, tus clientes y tu seguimiento. 8 USD.
-- [**Tu agenda propia, sin Calendly**](https://www.gabrielneuman.com/vende-desde-tu-sitio/?utm_source=kit&utm_medium=leeme&utm_campaign=kit-consultor) Dentro de tu página y con tu marca. 15 USD al mes.
-- [**Tu tarjeta digital**](https://tarjetas.gnb.mx/?utm_source=kit&utm_medium=leeme&utm_campaign=kit-consultor) Te guardan con foto y te escriben por WhatsApp. 1,740 MXN al año.
+- [**Lo de pago, en un solo paquete**](https://www.gabrielneuman.com/vende-desde-tu-sitio/?utm_source=kit&utm_medium=leeme&utm_campaign=kit-consultor) AutoridadPro Starter: tu agenda sin Calendly, tu tarjeta digital, testimonios, página de pago y tu semana de contenido desde tus llamadas. 99 USD al mes.
 
 Precios con IVA incluido.
 

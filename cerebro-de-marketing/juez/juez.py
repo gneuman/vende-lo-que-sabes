@@ -79,9 +79,9 @@ def leer_pruebas(ruta):
             malos.append(f"{nom}: no se lee la fecha ({r.get('fecha')}). Escríbela así: 2027-01-15.")
         dias = (r.get("dias") or "").strip()
         if not dias.isdigit() or int(dias) < 1:
-            malos.append(f"{nom}: los días a vigilar tienen que ser 1 o más, no «{dias}».")
+            malos.append(f"{nom}: los días a vigilar tienen que ser 1 o más, no “{dias}”.")
         if (r.get("espera") or "").strip().lower() not in ("sube", "baja"):
-            malos.append(f"{nom}: «espera» tiene que ser sube o baja, no «{r.get('espera')}».")
+            malos.append(f"{nom}: “espera” tiene que ser sube o baja, no “{r.get('espera')}”.")
         if not (r.get("numero") or "").strip():
             malos.append(f"{nom}: no dice qué número debe mover.")
     if malos:
@@ -145,7 +145,7 @@ def revisar_pruebas(numeros, pruebas, hoy):
         num, inicio, dias = p["numero"].strip(), fecha(p["fecha"]), int(p["dias"])
         serie = numeros.get(num, {})
         if not serie:
-            renglones.append((p, "SIN DATOS", f"no hay ningún número «{num}» en numeros/diario.csv"))
+            renglones.append((p, "SIN DATOS", f"no hay ningún número “{num}” en numeros/diario.csv"))
             continue
         r, detalle = juzgar(serie, inicio, dias, p["espera"].strip().lower(), hoy)
         fin = inicio + timedelta(days=dias - 1)
@@ -170,7 +170,7 @@ def revisar_metas(numeros, metas, hoy):
             renglones.append(f"- **{nombre}**: le falta el objetivo o la fecha en metas.csv.")
             continue
         if not serie:
-            renglones.append(f"- **{nombre}**: todavía no hay números de «{num}».")
+            renglones.append(f"- **{nombre}**: todavía no hay números de “{num}”.")
             continue
         ultimo = max(serie)
         cuenta = (m.get("cuenta") or "ultimo").strip().lower()
@@ -212,7 +212,7 @@ def cortadas(numeros, nombres, hoy):
         if serie:
             ultimo = max(d for d in serie if d <= hoy) if any(d <= hoy for d in serie) else None
             if ultimo and (hoy - ultimo).days > CORTE:
-                avisos.append(f"- «{num}» no trae números desde el {ultimo}. Revisa la conexión antes de creerle a cualquier respuesta.")
+                avisos.append(f"- “{num}” no trae números desde el {ultimo}. Revisa la conexión antes de creerle a cualquier respuesta.")
     return avisos
 
 
@@ -271,9 +271,9 @@ def autoprueba(veces=400):
     con = sum(corrida(0.6) for _ in range(veces)) / veces
     con30 = sum(corrida(0.3) for _ in range(veces)) / veces
     print(f"Juez {VERSION}, {veces} corridas con números inventados (14 días, 4 a 12 por día):")
-    print(f"- Sin ningún efecto dijo «dio más» {sin:.1%} de las veces (debe quedar en 5% o menos).")
+    print(f"- Sin ningún efecto dijo “dio más” {sin:.1%} de las veces (debe quedar en 5% o menos).")
     print(f"- Con 60% más, lo vio {con:.0%} de las veces.")
-    print(f"- Con 30% más, lo vio {con30:.0%} de las veces. Lo chico se le escapa: por eso «todavía no se sabe» no es un fracaso.")
+    print(f"- Con 30% más, lo vio {con30:.0%} de las veces. Lo chico se le escapa: por eso “todavía no se sabe” no es un fracaso.")
     return sin <= RARO
 
 
